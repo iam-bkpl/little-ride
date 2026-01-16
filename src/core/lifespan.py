@@ -17,7 +17,7 @@ async def lifespan_manager(app: FastAPI):
     try:
         redis_client = container.redis_client()
 
-        redis_client.ping()
+        await redis_client.ping()  # type: ignore
         logger.info("Redis connection successful")
 
         logger.info("All resources initialized...")
