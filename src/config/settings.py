@@ -21,7 +21,7 @@ class ApplicationSettings(BaseSettings):
 
     # MongoDB
     MONGODB_URL: str
-    MONGODB_DATABASE: str
+    MONGODB_DATABASE: str = "Little Ride DB"
 
     # Redis
     REDIS_URL: str

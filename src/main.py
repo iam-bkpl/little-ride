@@ -1,7 +1,16 @@
+import logging
+
 from fastapi import FastAPI
 
 from src.config.container import bootstrap_container
 from src.core.lifespan import lifespan_manager
+
+# Configure logging
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
+)
+logger = logging.getLogger(__name__)
 
 
 class LittleRideApplication:
@@ -18,7 +27,9 @@ class LittleRideApplication:
 
     def routes(self, app: FastAPI) -> None:
         """Return routes."""
-        pass
+        @app.get("/health")
+        async def health_check():
+            return {"status": "ok"}
 
 
 app = LittleRideApplication().initialize_app()
