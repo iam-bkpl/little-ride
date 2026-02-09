@@ -165,3 +165,5 @@ Presentation → Application → Domain ← Infrastructure
 ```
 
 Dependencies point inward. Domain has zero external dependencies.
+
+https://claude.ai/public/artifacts/e7cf9948-1d73-4006-8909-19c75e401a62
