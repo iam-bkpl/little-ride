@@ -26,6 +26,12 @@ class ApplicationSettings(BaseSettings):
     # Redis
     REDIS_URL: str
 
+    # MQTT
+    MQTT_HOST: str = "localhost"
+    MQTT_PORT: int = 1883
+    MQTT_KEEPALIVE: int = 60
+    MQTT_TOPIC_PREFIX: str = "bus"
+
     # JWT
     JWT_SECRET: str
     JWT_ALGORITHM: str = "HS256"
