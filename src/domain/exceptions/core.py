@@ -35,3 +35,27 @@ class UnauthorizedAccessError(DomainException):
     """Raised when user lacks necessary permissions."""
 
     pass
+
+
+class RouteNotFoundError(DomainException):
+    """Raised when a route is not found."""
+
+    pass
+
+
+class StopNotFoundError(DomainException):
+    """Raised when a stop is not found."""
+
+    pass
+
+
+class SubscriptionNotFoundError(DomainException):
+    """Raised when a subscription is not found."""
+
+    pass
+
+
+class DuplicateNotificationError(DomainException):
+    """Raised when a notification was already sent for this subscription+trip."""
+
+    pass
