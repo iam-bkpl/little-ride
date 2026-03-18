@@ -3,7 +3,7 @@
 from datetime import datetime, timezone
 from enum import StrEnum
 from uuid import UUID, uuid4
-
+from typing import Optional
 from pydantic import BaseModel, ConfigDict, EmailStr, Field
 
 
@@ -22,11 +22,14 @@ class User(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
     id: UUID = Field(default_factory=uuid4)
+    # id : Optional[UUID] = None
     email: EmailStr
     name: str
     phone: str | None = Field(default=None, pattern=r"^\+?[1-9]\d{1,14}$")
     role: UserRole
+    hashed_password: str = ""
     is_active: bool = True
+    fcm_token: str | None = None
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
     updated_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 

@@ -17,8 +17,6 @@ class NotificationRepository(ABC):
         ...
 
     @abstractmethod
-    async def get_by_user_id(
-        self, user_id: str, limit: int = 50
-    ) -> list[Notification]:
+    async def get_by_user_id(self, user_id: str, limit: int = 50) -> list[Notification]:
         """Get recent notifications for a user."""
         ...

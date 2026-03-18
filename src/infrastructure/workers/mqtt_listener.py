@@ -14,7 +14,7 @@ Payload format (JSON):
 On each message:
     1. Cache the location in Redis (TTL-based, ephemeral)
     2. Broadcast via Redis Pub/Sub (for WebSocket live streaming)
-    3. Enqueue ETA calculation task (taskiq — wired in Phase 5)
+    3. Enqueue ETA calculation + notification task via taskiq
 """
 
 import asyncio
@@ -26,6 +26,7 @@ import aiomqtt
 from src.domain.entities.location import Coordinate
 from src.domain.ports.location_cache_port import LocationCachePort
 from src.domain.ports.location_publisher_port import LocationPublisherPort
+from src.infrastructure.workers.tasks.process_location import process_bus_location
 
 logger = logging.getLogger(__name__)
 
@@ -132,7 +133,15 @@ class MQTTListener:
                 heading=heading,
             )
 
-            # 3. TODO (Phase 5): Enqueue ETA calculation task via taskiq
+            # 3. Enqueue ETA calculation + notification task via taskiq
+            await process_bus_location.kiq(
+                bus_id=bus_id,
+                latitude=latitude,
+                longitude=longitude,
+                speed=speed,
+                heading=heading,
+            )
+
             logger.debug(
                 "Processed GPS update: bus=%s lat=%.6f lon=%.6f speed=%s",
                 bus_id,

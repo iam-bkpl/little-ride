@@ -5,6 +5,7 @@ from src.domain.ports.location_cache_port import LocationCachePort
 from src.domain.ports.location_publisher_port import LocationPublisherPort
 from src.domain.ports.location_repository_port import LocationRepository
 from src.domain.ports.notification_repository_port import NotificationRepository
+from src.domain.ports.notification_service_port import NotificationServicePort
 from src.domain.ports.route_repository_port import RouteRepository
 from src.domain.ports.stop_repository_port import StopRepository
 from src.domain.ports.subscription_repository_port import SubscriptionRepository
@@ -18,6 +19,7 @@ __all__ = [
     "LocationPublisherPort",
     "LocationRepository",
     "NotificationRepository",
+    "NotificationServicePort",
     "RouteRepository",
     "StopRepository",
     "SubscriptionRepository",

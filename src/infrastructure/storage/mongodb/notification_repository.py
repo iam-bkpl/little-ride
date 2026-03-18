@@ -39,9 +39,7 @@ class MongoNotificationRepository(NotificationRepository):
         )
         return doc is not None
 
-    async def get_by_user_id(
-        self, user_id: str, limit: int = 50
-    ) -> list[Notification]:
+    async def get_by_user_id(self, user_id: str, limit: int = 50) -> list[Notification]:
         docs = await self._engine.find(
             NotificationDocument,
             NotificationDocument.user_id == user_id,

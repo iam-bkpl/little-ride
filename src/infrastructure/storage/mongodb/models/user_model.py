@@ -19,7 +19,9 @@ class UserDocument(Model):
     name: str
     phone: Optional[str] = None
     role: str = UserRole.STUDENT
+    hashed_password: str = ""
     is_active: bool = True
+    fcm_token: Optional[str] = None
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
     updated_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
@@ -30,7 +32,9 @@ class UserDocument(Model):
             name=self.name,
             phone=self.phone,
             role=UserRole(self.role),
+            hashed_password=self.hashed_password,
             is_active=self.is_active,
+            fcm_token=self.fcm_token,
             created_at=self.created_at,
             updated_at=self.updated_at,
         )
@@ -43,7 +47,9 @@ class UserDocument(Model):
             name=entity.name,
             phone=entity.phone,
             role=entity.role.value,
+            hashed_password=entity.hashed_password,
             is_active=entity.is_active,
+            fcm_token=entity.fcm_token,
             created_at=entity.created_at,
             updated_at=entity.updated_at,
         )

@@ -25,9 +25,7 @@ class MongoStopRepository(StopRepository):
         await collection.create_index([("location", "2dsphere")])
 
     async def get_by_id(self, stop_id: str) -> Stop | None:
-        doc = await self._engine.find_one(
-            StopDocument, StopDocument.uid == stop_id
-        )
+        doc = await self._engine.find_one(StopDocument, StopDocument.uid == stop_id)
         return doc.to_entity() if doc else None
 
     async def get_by_route_id(self, route_id: str) -> list[Stop]:
@@ -94,9 +92,7 @@ class MongoStopRepository(StopRepository):
         return doc.to_entity()
 
     async def delete(self, stop_id: str) -> bool:
-        doc = await self._engine.find_one(
-            StopDocument, StopDocument.uid == stop_id
-        )
+        doc = await self._engine.find_one(StopDocument, StopDocument.uid == stop_id)
         if not doc:
             return False
         await self._engine.delete(doc)

@@ -2,7 +2,11 @@
 
 from src.domain.entities.bus import Bus, BusStatus
 from src.domain.entities.location import Coordinate, Location
-from src.domain.entities.notification import Notification, NotificationStatus, NotificationType
+from src.domain.entities.notification import (
+    Notification,
+    NotificationStatus,
+    NotificationType,
+)
 from src.domain.entities.route import Route, RouteStatus, RouteStop
 from src.domain.entities.stop import Stop
 from src.domain.entities.subscription import Subscription

@@ -16,9 +16,7 @@ class MongoRouteRepository(RouteRepository):
         self._engine = engine
 
     async def get_by_id(self, route_id: str) -> Route | None:
-        doc = await self._engine.find_one(
-            RouteDocument, RouteDocument.uid == route_id
-        )
+        doc = await self._engine.find_one(RouteDocument, RouteDocument.uid == route_id)
         return doc.to_entity() if doc else None
 
     async def get_all(self) -> list[Route]:
@@ -50,9 +48,7 @@ class MongoRouteRepository(RouteRepository):
         return doc.to_entity()
 
     async def delete(self, route_id: str) -> bool:
-        doc = await self._engine.find_one(
-            RouteDocument, RouteDocument.uid == route_id
-        )
+        doc = await self._engine.find_one(RouteDocument, RouteDocument.uid == route_id)
         if not doc:
             return False
         await self._engine.delete(doc)
