@@ -16,9 +16,7 @@ class MongoTripRepository(TripRepository):
         self._engine = engine
 
     async def get_by_id(self, trip_id: str) -> Trip | None:
-        doc = await self._engine.find_one(
-            TripDocument, TripDocument.uid == trip_id
-        )
+        doc = await self._engine.find_one(TripDocument, TripDocument.uid == trip_id)
         return doc.to_entity() if doc else None
 
     async def get_by_bus_id(self, bus_id: str) -> Trip | None:
@@ -50,9 +48,11 @@ class MongoTripRepository(TripRepository):
                 existing.current_location = _location_to_dict(trip.current_location)
             else:
                 existing.current_location = None
-            existing.locations_history = [
-                _location_to_dict(loc) for loc in trip.locations_history
-            ] if trip.locations_history else []
+            existing.locations_history = (
+                [_location_to_dict(loc) for loc in trip.locations_history]
+                if trip.locations_history
+                else []
+            )
             existing.updated_at = datetime.now(timezone.utc)
             await self._engine.save(existing)
             return existing.to_entity()

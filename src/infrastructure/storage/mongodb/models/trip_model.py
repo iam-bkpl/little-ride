@@ -55,9 +55,7 @@ class TripDocument(Model):
 
     def to_entity(self) -> Trip:
         current_loc = (
-            _dict_to_location(self.current_location)
-            if self.current_location
-            else None
+            _dict_to_location(self.current_location) if self.current_location else None
         )
         history = [_dict_to_location(loc) for loc in self.locations_history]
 

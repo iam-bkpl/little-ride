@@ -19,30 +19,28 @@ class MongoUserRepository(UserRepository):
         self._engine = engine
 
     async def get_by_id(self, user_id: str) -> User | None:
-        doc = await self._engine.find_one(
-            UserDocument, UserDocument.uid == user_id
-        )
+        doc = await self._engine.find_one(UserDocument, UserDocument.uid == user_id)
         return doc.to_entity() if doc else None
 
     async def get_by_email(self, email: str) -> User | None:
-        doc = await self._engine.find_one(
-            UserDocument, UserDocument.email == email
-        )
+        doc = await self._engine.find_one(UserDocument, UserDocument.email == email)
         return doc.to_entity() if doc else None
 
     async def save(self, user: User) -> User:
-        existing = await self._engine.find_one(
-            UserDocument, UserDocument.uid == user.id
-        )
-        if existing:
-            existing.email = str(user.email)
-            existing.name = user.name
-            existing.phone = user.phone
-            existing.role = user.role.value
-            existing.is_active = user.is_active
-            existing.updated_at = datetime.now(timezone.utc)
-            await self._engine.save(existing)
-            return existing.to_entity()
+        # existing = await self._engine.find_one(
+        #     UserDocument, UserDocument.uid == user.id
+        # )
+        # if existing:
+        #     existing.email = str(user.email)
+        #     existing.name = user.name
+        #     existing.phone = user.phone
+        #     existing.role = user.role.value
+        #     existing.hashed_password = user.hashed_password
+        #     existing.is_active = user.is_active
+        #     existing.fcm_token = user.fcm_token
+        #     existing.updated_at = datetime.now(timezone.utc)
+        #     await self._engine.save(existing)
+        #     return existing.to_entity()
 
         doc = UserDocument.from_entity(user)
         await self._engine.save(doc)

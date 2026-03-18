@@ -35,14 +35,16 @@ class RedisLocationCache(LocationCachePort):
         ttl_seconds: int = 300,
     ) -> None:
         key = f"{_KEY_PREFIX}{bus_id}"
-        payload = json.dumps({
-            "latitude": coordinate.latitude,
-            "longitude": coordinate.longitude,
-            "accuracy": coordinate.accuracy,
-            "speed": speed,
-            "heading": heading,
-            "timestamp": datetime.now(timezone.utc).isoformat(),
-        })
+        payload = json.dumps(
+            {
+                "latitude": coordinate.latitude,
+                "longitude": coordinate.longitude,
+                "accuracy": coordinate.accuracy,
+                "speed": speed,
+                "heading": heading,
+                "timestamp": datetime.now(timezone.utc).isoformat(),
+            }
+        )
         await self._redis.setex(key, ttl_seconds, payload)
         logger.debug("Cached location for bus %s (TTL=%ds)", bus_id, ttl_seconds)
 

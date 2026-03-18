@@ -37,6 +37,16 @@ class ApplicationSettings(BaseSettings):
     JWT_ALGORITHM: str = "HS256"
     JWT_EXPIRATION_MINUTES: int = 60
 
+    # FCM (Firebase Cloud Messaging)
+    FCM_CREDENTIALS_PATH: str | None = None
+    FCM_DRY_RUN: bool = False
+
+    # Taskiq
+    TASKIQ_WORKER_COUNT: int = 2
+
+    # Logging
+    LOG_LEVEL: str = "INFO"
+
 
 def load_config(app_env: str, config_dir: Path) -> dict[str, typing.Any]:
     """Load YAML config based on environment."""

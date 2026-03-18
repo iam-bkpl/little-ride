@@ -16,9 +16,7 @@ class MongoBusRepository(BusRepository):
         self._engine = engine
 
     async def get_by_id(self, bus_id: str) -> Bus | None:
-        doc = await self._engine.find_one(
-            BusDocument, BusDocument.uid == bus_id
-        )
+        doc = await self._engine.find_one(BusDocument, BusDocument.uid == bus_id)
         return doc.to_entity() if doc else None
 
     async def get_all(self) -> list[Bus]:
@@ -26,9 +24,7 @@ class MongoBusRepository(BusRepository):
         return [doc.to_entity() for doc in docs]
 
     async def save(self, bus: Bus) -> Bus:
-        existing = await self._engine.find_one(
-            BusDocument, BusDocument.uid == bus.id
-        )
+        existing = await self._engine.find_one(BusDocument, BusDocument.uid == bus.id)
         if existing:
             existing.registration_number = bus.registration_number
             existing.bus_model = bus.model
@@ -44,9 +40,7 @@ class MongoBusRepository(BusRepository):
         return doc.to_entity()
 
     async def delete(self, bus_id: str) -> bool:
-        doc = await self._engine.find_one(
-            BusDocument, BusDocument.uid == bus_id
-        )
+        doc = await self._engine.find_one(BusDocument, BusDocument.uid == bus_id)
         if not doc:
             return False
         await self._engine.delete(doc)

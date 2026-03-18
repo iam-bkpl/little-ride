@@ -37,15 +37,17 @@ class RedisLocationPublisher(LocationPublisherPort):
         heading: float | None = None,
     ) -> None:
         channel = f"{_CHANNEL_PREFIX}{bus_id}"
-        payload = json.dumps({
-            "bus_id": bus_id,
-            "latitude": coordinate.latitude,
-            "longitude": coordinate.longitude,
-            "accuracy": coordinate.accuracy,
-            "speed": speed,
-            "heading": heading,
-            "timestamp": datetime.now(timezone.utc).isoformat(),
-        })
+        payload = json.dumps(
+            {
+                "bus_id": bus_id,
+                "latitude": coordinate.latitude,
+                "longitude": coordinate.longitude,
+                "accuracy": coordinate.accuracy,
+                "speed": speed,
+                "heading": heading,
+                "timestamp": datetime.now(timezone.utc).isoformat(),
+            }
+        )
         receivers = await self._redis.publish(channel, payload)
         logger.debug(
             "Published location for bus %s to %d subscriber(s)", bus_id, receivers
