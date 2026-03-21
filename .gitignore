@@ -24,6 +24,8 @@ sdist/
 var/
 wheels/
 share/python-wheels/
+
+
 *.egg-info/
 .installed.cfg
 *.egg
@@ -139,6 +141,10 @@ dmypy.json
 
 # Cython debug symbols
 cython_debug/
+
+#claude
+.claude/
+CLAUDE.md
 
 # PyCharm
 #  JetBrains specific template is maintainted in a separate JetBrains.gitignore that can

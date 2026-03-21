@@ -10,7 +10,7 @@ from src.infrastructure.storage.mongodb.models.user_model import (
     DriverDocument,
     UserDocument,
 )
-
+import uuid
 
 class MongoUserRepository(UserRepository):
     """MongoDB adapter for UserRepository port."""
@@ -18,7 +18,8 @@ class MongoUserRepository(UserRepository):
     def __init__(self, engine: AIOEngine) -> None:
         self._engine = engine
 
-    async def get_by_id(self, user_id: str) -> User | None:
+    async def get_by_id(self, user_id: uuid.UUID) -> User | None:
+        # breakpoint()
         doc = await self._engine.find_one(UserDocument, UserDocument.uid == user_id)
         return doc.to_entity() if doc else None
 

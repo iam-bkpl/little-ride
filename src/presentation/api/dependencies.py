@@ -1,6 +1,7 @@
 """FastAPI dependency helpers — DI container and auth."""
 
 import jwt
+import uuid
 from fastapi import Depends, Request
 from fastapi.security import OAuth2PasswordBearer
 
@@ -8,6 +9,7 @@ from src.config.container import ApplicationContainer
 from src.domain.entities.user import Driver, User
 from src.domain.exceptions.core import UnauthorizedAccessError
 from src.infrastructure.security.jwt_handler import JWTHandler
+from src.application.helpers.helpers import str_to_uuid
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="api/v1/auth/login")
 
@@ -35,11 +37,12 @@ async def get_current_user(
     except (jwt.ExpiredSignatureError, jwt.InvalidTokenError) as exc:
         raise UnauthorizedAccessError("Invalid or expired token") from exc
 
-    user_id = payload.get("sub")
-    if not isinstance(user_id, str):
+    raw_user_id = payload.get("sub")
+    if not isinstance(raw_user_id, str):
         raise UnauthorizedAccessError("Invalid token payload")
-
     user_repo = container.user_repository()
+
+    user_id: uuid.UUID = str_to_uuid(raw_user_id)
     user = await user_repo.get_by_id(user_id)
 
     if user is None:
