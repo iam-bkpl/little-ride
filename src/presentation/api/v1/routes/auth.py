@@ -42,12 +42,13 @@ async def register(
     return ApiResponse(data=UserResponse.model_validate(user))
 
 
-@router.post("/login", response_model=ApiResponse[TokenResponse])
+# @router.post("/login", response_model=ApiResponse[TokenResponse])
+@router.post("/login")
 async def login(
     # body: LoginRequest,
     body: OAuth2PasswordRequestForm = Depends(),
     container: ApplicationContainer = Depends(get_container),
-) -> TokenResponse:
+):
     user_repo = container.user_repository()
     user = await user_repo.get_by_email(str(body.username))
 
@@ -70,6 +71,6 @@ async def login(
         subject=str(user.id),
         extra_claims={"role": user.role.value},
     )
-    
+    return {"access_token": token, "token_type": "bearer"}
     # return ApiResponse(data=TokenResponse(access_token=token))
-    return TokenResponse(access_token=token, token_type="bearer")
+    # return TokenResponse(access_token=token, token_type="bearer")
